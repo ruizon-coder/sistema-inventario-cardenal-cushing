@@ -1,59 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Control de Inventario – Colegio Cardenal Cushing
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web para registrar, controlar y reportar los bienes del **Colegio Cardenal Cushing**: qué hay, cuánto hay y dónde está, con un historial de altas y bajas y reportes descargables en PDF y Excel.
 
-## About Laravel
+![Panel de control](docs/capturas/dashboard.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tecnologías
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Capa | Herramientas |
+| --- | --- |
+| Backend | PHP 8.2 · Laravel 12 |
+| Base de datos | MySQL |
+| Frontend | Blade · Bootstrap 5 · CSS propio |
+| Reportes | DomPDF (PDF) · PhpSpreadsheet (Excel) |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Funcionalidades
 
-## Learning Laravel
+- **Inicio de sesión con carnet de identidad** y control de acceso por roles (administrador / usuario).
+- **Panel de control** con resumen de ítems, unidades disponibles, ubicaciones y movimientos.
+- **Inventario**: alta, edición y baja de ítems con fotografía, descripción, cantidad y ubicación.
+- **Buscador** por nombre, descripción o ubicación (reconoce plurales: "sillas" encuentra "Silla").
+- **Exportación a Excel y PDF** del inventario completo o solo de los resultados de una búsqueda, con formato institucional y total de unidades.
+- **Ubicaciones**: registro de los espacios del colegio (aulas, baños, armarios…) con fotografía.
+- **Reportes de movimiento**: registro de altas y bajas con responsable, motivo y fecha; el stock se actualiza automáticamente y cada reporte se descarga en PDF.
+- **Gestión de usuarios** (solo administrador).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Capturas
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Inicio de sesión
+![Inicio de sesión](docs/capturas/login.png)
 
-## Laravel Sponsors
+### Inventario
+![Inventario](docs/capturas/inventario.png)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Búsqueda y exportación
+![Búsqueda en el inventario](docs/capturas/inventario-busqueda.png)
 
-### Premium Partners
+### Reporte PDF del inventario
+![Reporte PDF](docs/capturas/pdf-inventario.png)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Registro de ítems
+![Nuevo ítem](docs/capturas/nuevo-item.png)
 
-## Contributing
+### Ubicaciones
+![Ubicaciones](docs/capturas/ubicaciones.png)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Reportes de movimiento
+![Reportes](docs/capturas/reportes.png)
 
-## Code of Conduct
+### Registrar alta o baja
+![Nuevo reporte](docs/capturas/nuevo-reporte.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+> Las capturas usan datos de prueba.
 
-## Security Vulnerabilities
+## Instalación local
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Requisitos: PHP 8.2+, Composer, MySQL (por ejemplo, con XAMPP).
 
-## License
+```bash
+composer install
+cp .env.example .env        # configurar DB_DATABASE, DB_USERNAME, DB_PASSWORD
+php artisan key:generate
+php artisan migrate
+php artisan storage:link
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Para crear el usuario administrador, definir `MASTER_CI` y `MASTER_PASSWORD` (mínimo 8 caracteres) en `.env` y ejecutar:
+
+```bash
+php artisan db:seed --class=MasterSeeder
+```
+
+## Autor
+
+Desarrollado por **[ruizon-coder](https://github.com/ruizon-coder)**.
+
+© 2026 Todos los derechos reservados. Este código no tiene licencia de uso: no se permite copiarlo, modificarlo ni distribuirlo sin autorización del autor.
