@@ -1,0 +1,272 @@
+/* Colegio Cardenal Cushing — diseño institucional responsive */
+:root {
+    --cc-blue: #1858e8;
+    --cc-deep: #123c96;
+    --cc-ink: #1b2d4a;
+    --cc-muted: #6c7b91;
+    --cc-line: #e5ebf4;
+    --cc-bg: #f5f8fd;
+    --cc-radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cc-bg); color: var(--cc-ink); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.app-shell { min-height: 100vh; display: flex; }
+.sidebar { width: 258px; flex: 0 0 258px; background: linear-gradient(175deg, #10398f, #1858d6 78%, #246df0); color: white; position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 1045; }
+.sidebar-inner { display: flex; flex-direction: column; min-height: 100%; padding: 30px 19px 22px; }
+.sidebar-top { display: flex; align-items: center; justify-content: space-between; }
+.sidebar-logo-link { display: block; width: 100%; padding: 9px 9px 25px; }
+.brand { width: 100%; max-width: 204px; height: auto; filter: brightness(0) invert(1); }
+.sidebar-caption { font-size: .68rem; letter-spacing: .16em; color: #b5cfff; padding: 0 14px; margin: 10px 0; font-weight: 700; }
+.sidebar-nav { display: grid; gap: 5px; }
+.sidebar-nav a { display: flex; align-items: center; gap: 12px; border-radius: 11px; padding: 12px 14px; color: #e1eaff; text-decoration: none; font-weight: 500; transition: background .22s, transform .22s, color .22s; }
+.sidebar-nav a:hover, .sidebar-nav a.active { color: white; background: rgba(255,255,255,.16); transform: translateX(2px); }
+.sidebar-nav a.active { box-shadow: inset 3px 0 0 white; }
+.sidebar-logout { margin-top: auto; padding-top: 28px; }
+.sidebar-logout .btn { border-color: rgba(255,255,255,.35); border-radius: 10px; }
+.main-content { flex: 1; min-width: 0; padding: 35px clamp(18px, 3.4vw, 55px) 55px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 28px; }
+.page-subtitle { color: var(--cc-muted); font-size: .84rem; }
+.page-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 750; letter-spacing: -.035em; }
+.user-pill { max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 100px; padding: 9px 14px; color: var(--cc-deep); background: #e8efff; font-size: .78rem; font-weight: 700; }
+.page-content { animation: enter .42s ease-out both; }
+.card { border: 1px solid var(--cc-line); border-radius: var(--cc-radius); box-shadow: 0 12px 36px rgba(22,65,130,.045); background: #fff; }
+.eyebrow { display: block; color: var(--cc-blue); font-size: .68rem; font-weight: 800; letter-spacing: .12em; margin-bottom: 7px; }
+.table { --bs-table-bg: transparent; color: var(--cc-ink); margin-bottom: 0; }
+.table th { color: #56677f; font-size: .77rem; text-transform: uppercase; letter-spacing: .045em; font-weight: 700; border-bottom-color: var(--cc-line); padding: 15px 14px; white-space: nowrap; }
+.table td { padding: 16px 14px; border-bottom-color: var(--cc-line); vertical-align: middle; }
+.table tbody tr { transition: background .2s; }
+.table tbody tr:hover { background: #f7faff; }
+.table-responsive { border-radius: 12px; }
+.btn { border-radius: 10px; font-weight: 600; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { --bs-btn-bg: var(--cc-blue); --bs-btn-border-color: var(--cc-blue); --bs-btn-hover-bg: #1247c5; --bs-btn-hover-border-color: #1247c5; }
+.btn-primary:hover { box-shadow: 0 7px 17px rgba(24,88,232,.18); }
+.form-control, .form-select { border-color: #dbe4f1; border-radius: 10px; padding: 11px 13px; min-height: 45px; }
+.form-control:focus, .form-select:focus { border-color: #7da5f7; box-shadow: 0 0 0 .2rem rgba(24,88,232,.11); }
+.form-label { color: #344966; font-weight: 650; font-size: .9rem; }
+.badge { border-radius: 8px; }
+.sidebar-overlay { display: none; }
+.menu-toggle { background: #e8efff; color: var(--cc-deep); border: 0; font-size: 1.25rem; }
+.sidebar-close { color: white; border: 1px solid rgba(255,255,255,.3); }
+.min-w-0 { min-width: 0; }
+@keyframes enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 991.98px) {
+    .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-105%); transition: transform .25s ease; width: 270px; max-width: 85vw; }
+    .sidebar-open .sidebar { transform: translateX(0); }
+    .sidebar-open .sidebar-overlay { display: block; position: fixed; inset: 0; background: rgba(12,29,57,.52); z-index: 1040; }
+    .sidebar-open { overflow: hidden; }
+    .main-content { padding: 22px 18px 40px; width: 100%; }
+}
+@media (max-width: 575.98px) {
+    .page-header { align-items: flex-start; gap: 10px; }
+    .page-title { font-size: 1.55rem; }
+    .user-pill { max-width: 38%; font-size: .68rem; padding: 8px; }
+    .card { border-radius: 14px; }
+    .card.p-4 { padding: 18px !important; }
+    .btn { white-space: normal; }
+    .table { min-width: 600px; }
+    .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .pagination { flex-wrap: wrap; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Ajustes de vista móvil y fotografías */
+html,body{max-width:100%;overflow-x:hidden}
+.app-shell,.main-content,.card,.container-fluid{min-width:0;max-width:100%}
+img{max-width:100%;height:auto}
+.report-photo,.item-photo,.location-photo,.photo-preview{width:100%;max-width:100%;height:clamp(140px,28vw,240px);object-fit:contain;background:#f5f7fc;border-radius:12px}
+.table-responsive{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:767.98px){.main-content{min-width:0!important;width:100%!important;margin-left:0!important;padding:16px 12px 30px!important}.card{max-width:100%;overflow:hidden}.card-body{min-width:0}.row>*{min-width:0}.report-photo,.item-photo,.location-photo,.photo-preview{height:180px}.table-responsive table{min-width:520px}.sidebar{max-width:min(310px,86vw)!important}.page-header{flex-wrap:wrap}}
+
+/* =========================================
+   CORRECCIÓN DEL MENÚ LATERAL
+   CARDENAL CUSHING
+========================================= */
+
+/* Evitar que el contenedor limite la altura */
+html,
+body {
+    min-height: 100% !important;
+}
+
+body {
+    overflow-x: hidden !important;
+}
+
+.app-shell {
+    display: block !important;
+    min-height: 100vh !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Menú lateral fijo durante el desplazamiento */
+body #collegeSidebar.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+
+    width: 260px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+
+    display: block !important;
+
+    background: linear-gradient(
+        180deg,
+        #17449d 0%,
+        #1953bd 50%,
+        #2465ec 100%
+    ) !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    z-index: 1050 !important;
+}
+
+/* El contenido interior ocupa toda la barra */
+body #collegeSidebar .sidebar-inner {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    min-height: 100% !important;
+    height: auto !important;
+
+    padding: 25px 16px 20px !important;
+}
+
+/* Botón cerrar sesión al fondo */
+body #collegeSidebar .sidebar-logout {
+    margin-top: auto !important;
+    padding-top: 25px !important;
+}
+
+/* El contenido no invade el menú */
+body .app-shell > main.main-content {
+    width: calc(100% - 260px) !important;
+    min-height: 100vh !important;
+    height: auto !important;
+
+    margin-left: 260px !important;
+    max-width: none !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    body #collegeSidebar.sidebar {
+        width: min(300px, 85vw) !important;
+        transform: translateX(-100%) !important;
+        transition: transform .3s ease !important;
+    }
+
+    body.sidebar-open #collegeSidebar.sidebar {
+        transform: translateX(0) !important;
+    }
+
+    body .app-shell > main.main-content {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* ==========================================
+   REPORTES RESPONSIVE - CARDENAL CUSHING
+========================================== */
+
+/* Evitar desbordamientos generales */
+.main-content,
+.page-content,
+.page-content > *,
+.card,
+.table-responsive {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.page-content {
+    overflow-wrap: anywhere;
+}
+
+/* Vista del detalle del reporte */
+@media (max-width: 767.98px) {
+
+    .main-content {
+        padding: 16px !important;
+    }
+
+    .page-content {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .page-content .card {
+        width: 100% !important;
+        padding: 16px !important;
+        border-radius: 18px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Evitar tablas más anchas que el celular */
+    .report-detail-table,
+    .report-detail-table tbody,
+    .report-detail-table tr,
+    .report-detail-table th,
+    .report-detail-table td {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .report-detail-table {
+        border: 0 !important;
+        table-layout: auto !important;
+        min-width: 0 !important;
+    }
+
+    .report-detail-table tr {
+        margin-bottom: 12px !important;
+        border: 1px solid #dce5f2 !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        background: #fff;
+    }
+
+    .report-detail-table th {
+        padding: 12px 14px 5px !important;
+        border: 0 !important;
+        background: #f3f7ff !important;
+        color: #17449d !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+    }
+
+    .report-detail-table td {
+        padding: 8px 14px 14px !important;
+        border: 0 !important;
+        font-size: 15px !important;
+        color: #26364a !important;
+        overflow-wrap: anywhere !important;
+        white-space: normal !important;
+    }
+
+    .report-detail-table .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+}

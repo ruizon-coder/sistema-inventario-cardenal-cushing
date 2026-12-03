@@ -1,0 +1,10 @@
+PARCHE DE VISTAS - Cardenal Cushing
+
+ATENCION: Estas vistas provienen de una version anterior disponible del proyecto. No se ha recibido tu proyecto actual, por lo que pueden faltar funciones recientes (fotos de items y ubicaciones). NO sobreescribas directamente sin comparar.
+
+1. Haz copia de seguridad de resources/views/layouts/college.blade.php, resources/views/reports/show.blade.php, resources/views/reports/create.blade.php y public/css/college.css.
+2. Compara los archivos del ZIP con los tuyos antes de reemplazar.
+3. Para un ajuste visual sin perder funciones recientes, copia SOLO las reglas al final de public/css/college.css, en vez de sustituirlo.
+4. Ejecuta php artisan view:clear y php artisan optimize:clear.
+
+Para entregar un ZIP totalmente integrado y probado, necesito el ZIP de tu proyecto actual (sin vendor, node_modules ni .env).
